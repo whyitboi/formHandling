@@ -5,7 +5,7 @@ import { usersRouter } from "./routes/usersRouter.js";
 const app = express();
 
 app.set("views", path.join(import.meta.dirname, "views"));
-app.set("view-engine", "ejs");
+app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
 app.use("/", usersRouter);

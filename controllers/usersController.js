@@ -1,19 +1,52 @@
-import { UsersStorage } from "../storages/usersStorage.js";
+import { usersStorage } from "../storages/usersStorage.js";
+import { body, validationResult, matchedData } from "express-validator";
 
-export function usersController() {
-  const usersLisGet = (req, res) => {
-    res.render("index", {
-      title: "Users List",
-      users: usersStorage.getUsers(),
-    });
-  };
+const alphaErr = "must be only letters";
+const lengthErr = "must be between 3 and 10 characters";
 
-  const usersCreateGet = (req, res) => {
-    res.render("createUser", { title: "Create user" });
-  };
-  const usersCreatePost = (req, res) => {
-    const { firstName, lastName } = req.body;
+const validateUser = [
+  body("firstName")
+    .trim()
+    .isAlpha()
+    .withMessage(`First name ${alphaErr}`)
+    .isLength({ min: 3, max: 10 })
+    .withMessage(`First name ${lengthErr}`),
+  body("lastName")
+    .trim()
+    .isAlpha()
+    .withMessage(`Last name ${alphaErr}`)
+    .isLength({ min: 3, max: 10 })
+    .withMessage(`Last name ${lengthErr}`),
+];
+
+export const usersListGet = (req, res) => {
+  res.render("index", {
+    title: "Users List",
+    users: usersStorage.getUsers(),
+  });
+};
+
+export const usersCreateGet = (req, res) => {
+  res.render("createUser", { title: "Create user" });
+};
+
+// export const usersCreatePost = (req, res) => {
+//   const { firstName, lastName } = req.body;
+//   usersStorage.addUser({ firstName, lastName });
+//   res.redirect("/");
+// };
+
+export const usersCreatePost = [
+  validateUser,
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res
+        .status(400)
+        .render("createUser", { title: "Create user", errors: errors.array() });
+    }
+    const { firstName, lastName } = matchedData(req);
     usersStorage.addUser({ firstName, lastName });
     res.redirect("/");
-  };
-}
+  },
+];

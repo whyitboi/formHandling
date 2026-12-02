@@ -1,4 +1,4 @@
-export class UsersStorage {
+class UsersStorage {
   constructor() {
     this.storage = {};
     this.id = 0;
@@ -21,4 +21,4 @@ export class UsersStorage {
     delete this.storage[id];
   }
 }
-//export const usersStorage = new UsersStorage();
+export const usersStorage = new UsersStorage();

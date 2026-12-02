@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title%></title>
+  </head>
+  <body>
+    <h1><%= title%></h1>
+    <%- include('partials/errors.ejs')%>
+    <form action="/<%= user.id%>/update" method="POST">
+      <label for="firstName"
+        >First Name:
+        <input
+          type="text"
+          name="firstName"
+          id="firstName"
+          value="<%= user.firstName>"
+          required
+        />
+      </label>
+      <label for="lastName"
+        >Last Name:
+        <input
+          type="text"
+          name="lastName"
+          id="lastName"
+          value="<%= user.lastName>"
+          required
+        />
+      </label>
+      <button type="submit">Submit</button>
+    </form>
+    <a href="/">Back to home</a>
+  </body>
+</html>
