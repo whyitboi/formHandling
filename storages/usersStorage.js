@@ -5,7 +5,7 @@ class UsersStorage {
   }
   addUser({ firstName, lastName }) {
     const id = this.id;
-    this.storage[id] = { firstName, lastName };
+    this.storage[id] = { id, firstName, lastName };
     this.id++;
   }
   getUsers() {
