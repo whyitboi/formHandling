@@ -7,7 +7,10 @@
   </head>
   <body>
     <h1><%= title%></h1>
-    <ul>
+    <% if (users.length === 0) {%>
+        <p>No users found</p>
+    <%}else {%>
+            <ul>
         <% if(locals.users) {%>
             <% users.forEach(user => {%>
                 <li>
@@ -36,6 +39,8 @@
             <%});%>
         <%}%>
     </ul>
+    <%}%>
+
     <a href="/">Back to home</a>
   </body>
 </html>

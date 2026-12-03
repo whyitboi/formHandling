@@ -13,13 +13,15 @@ const validateUser = [
     .isAlpha()
     .withMessage(`First name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
-    .withMessage(`First name ${lengthErr}`),
+    .withMessage(`First name ${lengthErr}`)
+    .escape(),
   body("lastName")
     .trim()
     .isAlpha()
     .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
-    .withMessage(`Last name ${lengthErr}`),
+    .withMessage(`Last name ${lengthErr}`)
+    .escape(),
   body("email")
     .trim()
     .notEmpty()
@@ -36,7 +38,8 @@ const validateUser = [
     .trim()
     .optional({ values: "falsy" })
     .isLength({ max: 200 })
-    .withMessage(`Bio ${bioLengthErr}`),
+    .withMessage(`Bio ${bioLengthErr}`)
+    .escape(),
 ];
 
 export const usersListGet = (req, res) => {
@@ -125,5 +128,5 @@ export const searchUserGet = (req, res) => {
       user.email.toLowerCase().includes(query)
     );
   });
-  res.render("search", { title: "Serach Results", users: users });
+  res.render("search", { title: "Search Results", users: users });
 };
