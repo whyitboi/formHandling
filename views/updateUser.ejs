@@ -41,13 +41,18 @@
       </label>
       <label for="age"
         >Age
-        <input type="number" name="age" id="age" value="<%= user.age%>" />
+        <input
+          type="number"
+          name="age"
+          id="age"
+          min="18"
+          max="120"
+          value="<%= user.age%>"
+        />
       </label>
       <label for="bio"
         >Bio
-        <textarea name="bio" id="bio" value="<%= user.bio%>">
-          <%= user.bio%></textarea
-        >
+        <textarea name="bio" id="bio" maxlength="200"><%= user.bio%></textarea>
       </label>
       <button type="submit">Submit</button>
     </form>

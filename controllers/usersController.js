@@ -5,7 +5,6 @@ const alphaErr = "must be only letters";
 const lengthErr = "must be between 3 and 10 characters";
 const emailErr = "must be an email address";
 const ageErr = "must be between 18 and 120";
-const bioAlphaNumErr = "must be only letters and numbers";
 const bioLengthErr = "must be a maximum of 200 characters";
 
 const validateUser = [
@@ -21,10 +20,17 @@ const validateUser = [
     .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
     .withMessage(`Last name ${lengthErr}`),
-  body("email").trim().isEmail().withMessage(`Email ${emailErr}`),
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage(`Email ${emailErr}`),
   body("age")
-    .optional({ values: "falsy", nullable: true })
+    .optional({ values: "falsy" })
     .isInt({ min: 18, max: 120 })
+    .toInt()
     .withMessage(`Age ${ageErr}`),
   body("bio")
     .trim()
@@ -59,7 +65,11 @@ export const usersCreatePost = [
     if (!errors.isEmpty()) {
       return res
         .status(400)
-        .render("createUser", { title: "Create user", errors: errors.array() });
+        .render("createUser", {
+          title: "Create user",
+          errors: errors.array(),
+          user: { ...req.body, id: req.params.id },
+        });
     }
     const { firstName, lastName, email, age, bio } = matchedData(req);
     usersStorage.addUser({ firstName, lastName, email, age, bio });
@@ -70,6 +80,12 @@ export const usersCreatePost = [
 //Controllers for updating the user
 export const usersUpdateGet = (req, res) => {
   const user = usersStorage.getUser(req.params.id);
+  if (!user) {
+    return res.status(400).render("updateUser", {
+      title: "Update user",
+      errors: "User doesnt exist",
+    });
+  }
   res.render("updateUser", { title: "Update user", user: user });
 };
 
@@ -83,6 +99,7 @@ export const usersUpdatePost = [
         title: "Update user",
         user: user,
         errors: errors.array(),
+        user: { ...req.body, id: req.params.id },
       });
     }
     const { firstName, lastName, email, age, bio } = matchedData(req);
