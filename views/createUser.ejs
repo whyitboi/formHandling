@@ -52,12 +52,9 @@
       </label>
       <label for="bio"
         >Bio
-        <textarea
-          name="bio"
-          id="bio"
-          maxlength="200"
-          value="<%= locals.user?.bio ?? '' %>"
-        ></textarea>
+        <!-- prettier-ignore -->
+        <textarea name="bio" id="bio" maxlength="200"><%= locals.user?.bio ?? '' %></textarea
+        >
       </label>
       <button type="submit">Submit</button>
     </form>

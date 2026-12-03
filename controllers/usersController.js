@@ -66,7 +66,7 @@ export const usersCreatePost = [
       return res.status(400).render("createUser", {
         title: "Create user",
         errors: errors.array(),
-        user: { ...req.body, id: req.params.id },
+        user: { ...req.body },
       });
     }
     const { firstName, lastName, email, age, bio } = matchedData(req);
@@ -87,12 +87,11 @@ export const usersUpdateGet = (req, res) => {
 export const usersUpdatePost = [
   validateUser,
   (req, res) => {
-    const user = usersStorage.getUser(req.params.id);
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("updateUser", {
         title: "Update user",
-        user: user,
+        user: { ...req.body, id: req.params.id },
         errors: errors.array(),
       });
     }
