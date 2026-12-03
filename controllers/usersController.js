@@ -116,14 +116,14 @@ export const userDeletePost = (req, res) => {
 //Controller for searching for users
 export const searchUserGet = (req, res) => {
   const query = (req.query.search ?? "").toLowerCase();
-  const users = usersStorage.getUsers();
+  const allUsers = usersStorage.getUsers();
 
-  const result = users.filter((user) => {
+  const users = allUsers.filter((user) => {
     const name = `${user.firstName} ${user.lastName}`;
     return (
       name.toLowerCase().includes(query) ||
       user.email.toLowerCase().includes(query)
     );
   });
-  return result;
+  res.render("search", { title: "Serach Results", users: users });
 };
