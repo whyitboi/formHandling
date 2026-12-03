@@ -30,8 +30,8 @@ const validateUser = [
   body("age")
     .optional({ values: "falsy" })
     .isInt({ min: 18, max: 120 })
-    .toInt()
-    .withMessage(`Age ${ageErr}`),
+    .withMessage(`Age ${ageErr}`)
+    .toInt(),
   body("bio")
     .trim()
     .optional({ values: "falsy" })
@@ -63,13 +63,11 @@ export const usersCreatePost = [
   (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res
-        .status(400)
-        .render("createUser", {
-          title: "Create user",
-          errors: errors.array(),
-          user: { ...req.body, id: req.params.id },
-        });
+      return res.status(400).render("createUser", {
+        title: "Create user",
+        errors: errors.array(),
+        user: { ...req.body, id: req.params.id },
+      });
     }
     const { firstName, lastName, email, age, bio } = matchedData(req);
     usersStorage.addUser({ firstName, lastName, email, age, bio });
@@ -81,10 +79,7 @@ export const usersCreatePost = [
 export const usersUpdateGet = (req, res) => {
   const user = usersStorage.getUser(req.params.id);
   if (!user) {
-    return res.status(400).render("updateUser", {
-      title: "Update user",
-      errors: "User doesnt exist",
-    });
+    return res.status(404).send("User not found");
   }
   res.render("updateUser", { title: "Update user", user: user });
 };
@@ -99,7 +94,6 @@ export const usersUpdatePost = [
         title: "Update user",
         user: user,
         errors: errors.array(),
-        user: { ...req.body, id: req.params.id },
       });
     }
     const { firstName, lastName, email, age, bio } = matchedData(req);

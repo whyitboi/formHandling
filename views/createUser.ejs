@@ -11,23 +11,53 @@
     <form action="/create" method="POST">
       <label for="firstName"
         >First name:
-        <input type="text" name="firstName" id="firstName" required />
+        <input
+          type="text"
+          name="firstName"
+          id="firstName"
+          value="<%= locals.user?.firstName ?? '' %>"
+          required
+        />
       </label>
       <label for="lastName"
         >Last name:
-        <input type="text" name="lastName" id="lastName" required />
+        <input
+          type="text"
+          name="lastName"
+          id="lastName"
+          value="<%= locals.user?.lastName ?? '' %>"
+          required
+        />
       </label>
       <label for="email"
         >Email:
-        <input type="email" name="email" id="email" required />
+        <input
+          type="email"
+          name="email"
+          id="email"
+          value="<%= locals.user?.email ?? '' %>"
+          required
+        />
       </label>
       <label for="age"
         >Age
-        <input type="number" name="age" id="age" min="18" max="120" />
+        <input
+          type="number"
+          name="age"
+          id="age"
+          min="18"
+          max="120"
+          value="<%= locals.user?.age ?? '' %>"
+        />
       </label>
       <label for="bio"
         >Bio
-        <textarea name="bio" id="bio" maxlength="200"></textarea>
+        <textarea
+          name="bio"
+          id="bio"
+          maxlength="200"
+          value="<%= locals.user?.bio ?? '' %>"
+        ></textarea>
       </label>
       <button type="submit">Submit</button>
     </form>
