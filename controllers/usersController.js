@@ -3,6 +3,10 @@ import { body, validationResult, matchedData } from "express-validator";
 
 const alphaErr = "must be only letters";
 const lengthErr = "must be between 3 and 10 characters";
+const emailErr = "must be an email address";
+const ageErr = "must be between 18 and 120";
+const bioAlphaNumErr = "must be only letters and numbers";
+const bioLengthErr = "must be a maximum of 200 characters";
 
 const validateUser = [
   body("firstName")
@@ -17,6 +21,16 @@ const validateUser = [
     .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
     .withMessage(`Last name ${lengthErr}`),
+  body("email").trim().isEmail().withMessage(`Email ${emailErr}`),
+  body("age")
+    .optional({ values: "falsy", nullable: true })
+    .isInt({ min: 18, max: 120 })
+    .withMessage(`Age ${ageErr}`),
+  body("bio")
+    .trim()
+    .optional({ values: "falsy" })
+    .isLength({ max: 200 })
+    .withMessage(`Bio ${bioLengthErr}`),
 ];
 
 export const usersListGet = (req, res) => {
@@ -31,7 +45,8 @@ export const usersCreateGet = (req, res) => {
   res.render("createUser", { title: "Create user" });
 };
 
-// export const usersCreatePost = (req, res) => {
+// POST WITHOUT VALIDATION
+//  export const usersCreatePost = (req, res) => {
 //   const { firstName, lastName } = req.body;
 //   usersStorage.addUser({ firstName, lastName });
 //   res.redirect("/");
@@ -46,8 +61,8 @@ export const usersCreatePost = [
         .status(400)
         .render("createUser", { title: "Create user", errors: errors.array() });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.addUser({ firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   },
 ];
@@ -70,8 +85,21 @@ export const usersUpdatePost = [
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.updateUser(req.params.id, { firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.updateUser(req.params.id, {
+      firstName,
+      lastName,
+      email,
+      age,
+      bio,
+    });
     res.redirect("/");
   },
 ];
+
+//Controller for deleting users
+
+export const userDeletePost = (req, res) => {
+  usersStorage.deleteUser(req.params.id);
+  res.redirect("/");
+};

@@ -29,6 +29,26 @@
           required
         />
       </label>
+      <label for="email"
+        >Email:
+        <input
+          type="email"
+          name="email"
+          id="email"
+          value="<%= user.email%>"
+          required
+        />
+      </label>
+      <label for="age"
+        >Age
+        <input type="number" name="age" id="age" value="<%= user.age%>" />
+      </label>
+      <label for="bio"
+        >Bio
+        <textarea name="bio" id="bio" value="<%= user.bio%>">
+          <%= user.bio%></textarea
+        >
+      </label>
       <button type="submit">Submit</button>
     </form>
     <a href="/">Back to home</a>

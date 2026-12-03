@@ -13,3 +13,6 @@ usersRouter.post("/create", usersController.usersCreatePost);
 //Update users
 usersRouter.get("/:id/update", usersController.usersUpdateGet);
 usersRouter.post("/:id/update", usersController.usersUpdatePost);
+
+//Delete users
+usersRouter.post("/:id/delete", usersController.userDeletePost);

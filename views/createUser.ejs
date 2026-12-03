@@ -10,12 +10,24 @@
     <%- include('partials/errors.ejs')%>
     <form action="/create" method="POST">
       <label for="firstName"
-        >First Name:
+        >First name:
         <input type="text" name="firstName" id="firstName" required />
       </label>
       <label for="lastName"
-        >Last Name:
+        >Last name:
         <input type="text" name="lastName" id="lastName" required />
+      </label>
+      <label for="email"
+        >Email:
+        <input type="email" name="email" id="email" required />
+      </label>
+      <label for="age"
+        >Age
+        <input type="number" name="age" id="age" />
+      </label>
+      <label for="bio"
+        >Bio
+        <textarea name="bio" id="bio"></textarea>
       </label>
       <button type="submit">Submit</button>
     </form>
