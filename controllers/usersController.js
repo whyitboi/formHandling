@@ -108,8 +108,12 @@ export const usersUpdatePost = [
 ];
 
 //Controller for deleting users
-
 export const userDeletePost = (req, res) => {
   usersStorage.deleteUser(req.params.id);
   res.redirect("/");
+};
+
+//Controller for searching for users
+export const searchUserGet = (req, res) => {
+  const user = req.query;
 };
