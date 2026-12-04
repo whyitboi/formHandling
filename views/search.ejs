@@ -11,7 +11,6 @@
         <p>No users found</p>
     <%}else {%>
             <ul>
-        <% if(locals.users) {%>
             <% users.forEach(user => {%>
                 <li>
                     ID: <%= user.id%>, Name: <%= user.firstName%> <%= user.lastName%>, 
@@ -37,10 +36,8 @@
                     </form>
                 </li>
             <%});%>
-        <%}%>
-    </ul>
-    <%}%>
-
+            </ul>
+      <%}%>
     <a href="/">Back to home</a>
   </body>
 </html>

@@ -13,15 +13,13 @@ const validateUser = [
     .isAlpha()
     .withMessage(`First name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
-    .withMessage(`First name ${lengthErr}`)
-    .escape(),
+    .withMessage(`First name ${lengthErr}`),
   body("lastName")
     .trim()
     .isAlpha()
     .withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 3, max: 10 })
-    .withMessage(`Last name ${lengthErr}`)
-    .escape(),
+    .withMessage(`Last name ${lengthErr}`),
   body("email")
     .trim()
     .notEmpty()
@@ -38,8 +36,7 @@ const validateUser = [
     .trim()
     .optional({ values: "falsy" })
     .isLength({ max: 200 })
-    .withMessage(`Bio ${bioLengthErr}`)
-    .escape(),
+    .withMessage(`Bio ${bioLengthErr}`),
 ];
 
 export const usersListGet = (req, res) => {
